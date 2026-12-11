@@ -365,7 +365,6 @@ function purchaseListItem(p: {
 router.get("/", requirePermission("purchases", "read"), async (_req, res) => {
   const rows = await prisma.purchase.findMany({
     orderBy: { createdAt: "desc" },
-    take: 200,
     include: {
       authorizedBy: { select: { firstName: true, lastName: true } },
       buyerPersonnel: { select: { firstName: true, lastName: true } },
